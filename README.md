@@ -1,91 +1,135 @@
-# desafio-k6-ecommerce-performance
-
-Desafio de testes de performance com Grafana k6 na API de eCommerce.
+# Desafio k6 — Testes de Performance em API de eCommerce
 
 ## Sobre o projeto
 
-Projeto desenvolvido para aplicar conceitos de testes de performance com Grafana k6 em uma API de eCommerce. Inclui testes funcionais, fluxo de cadastro, modelo de carga fechado, modelo de carga aberto e análise de degradação de desempenho.
+Projeto desenvolvido para aplicar conceitos de testes de performance com **Grafana k6** em uma API de eCommerce.
 
-## Tecnologias
-
-- Grafana k6
-- Node.js
-- Express
-- JavaScript
-- JSON
-- GitHub Codespaces
+O objetivo é avaliar o comportamento da API sob diferentes condições de carga, utilizando cenários de execução, métricas personalizadas e análise de desempenho e erros.
 
 ## Estrutura do projeto
 
 ```text
-.
-├── api/                         # API utilizada nos testes
+desafio-k6-ecommerce-performance/
+├── api/
+│   ├── src/
+│   ├── tests/
+│   ├── package.json
+│   └── README.md
 ├── docs/
-│   └── evidencias-bonus.md      # Evidências da degradação
+│   └── evidencias-bonus.md
 ├── reports/
-│   └── k6-dashboard.html        # Dashboard HTML do k6
-└── test/k6/
-    ├── config/
-    │   └── env.js               # Configurações e variáveis
-    ├── data/
-    │   ├── products.json        # Dados externos de produtos
-    │   └── search-terms.json    # Termos de pesquisa
-    ├── helpers/
-    │   └── auth.js              # Autenticação e JWT
-    ├── metrics/
-    │   └── custom.js            # Métricas personalizadas
-    ├── scenarios/
-    │   ├── closed-model.js      # Modelo de carga fechado
-    │   ├── open-model.js        # Modelo de carga aberto
-    │   └── orders-errors.js     # Degradação e erros
-    └── tests/
-        ├── registration-flow.js # Cadastro e autenticação
-        └── smoke.js             # Teste básico da API
+│   └── k6-dashboard.html
+├── test/
+│   └── k6/
+│       ├── config/
+│       │   └── env.js
+│       ├── data/
+│       │   ├── products.json
+│       │   └── search-terms.json
+│       ├── helpers/
+│       │   └── auth.js
+│       ├── metrics/
+│       │   └── custom.js
+│       ├── scenarios/
+│       │   ├── closed-model.js
+│       │   ├── open-model.js
+│       │   └── orders-errors.js
+│       └── tests/
+│           ├── registration-flow.js
+│           └── smoke.js
+├── .gitignore
+└── README.md
 ```
 
-## Como executar
+## Tecnologias utilizadas
 
-### 1. Iniciar a API
+- Grafana k6
+- Node.js
+- JavaScript
+- Express
+- Swagger
+- API REST
+- Git e GitHub
 
-Em um terminal, execute:
+## Pré-requisitos
+
+- Node.js 18 ou superior
+- npm
+- Grafana k6 instalado
+
+## Como executar o projeto
+
+### 1. Clonar o repositório
+
+```bash
+git clone https://github.com/adrianabeneduzzi/desafio-k6-ecommerce-performance.git
+cd desafio-k6-ecommerce-performance
+```
+
+### 2. Instalar as dependências da API
 
 ```bash
 cd api
 npm ci
+```
+
+### 3. Iniciar a API
+
+```bash
 npm start
 ```
 
-A API ficará disponível em `http://localhost:3000`.
+A API ficará disponível em:
 
-### 2. Executar os testes
+```text
+http://localhost:3000
+```
 
-Em outro terminal, na raiz do projeto:
+A documentação Swagger estará disponível em:
+
+```text
+http://localhost:3000/api-docs/
+```
+
+O Swagger fica disponível localmente após iniciar a API.
+
+### 4. Executar os testes de performance
+
+Com a API em execução, abra outro terminal na pasta raiz do projeto.
+
+**Teste de fumaça:**
 
 ```bash
 k6 run test/k6/tests/smoke.js
 ```
 
+**Fluxo de cadastro:**
+
 ```bash
 k6 run test/k6/tests/registration-flow.js
 ```
+
+**Modelo fechado — Closed Model:**
 
 ```bash
 k6 run test/k6/scenarios/closed-model.js
 ```
 
+**Modelo aberto — Open Model:**
+
 ```bash
 k6 run test/k6/scenarios/open-model.js
 ```
+
+**Cenário de erros em pedidos:**
 
 ```bash
 k6 run test/k6/scenarios/orders-errors.js
 ```
 
-É necessário ter Node.js, npm e Grafana k6 instalados.
+## Dashboard HTML
 
-### 3. Gerar o dashboard HTML
-
-Para executar o modelo aberto e exportar o dashboard:
+Para executar o cenário de modelo aberto e gerar o dashboard HTML:
 
 ```bash
 K6_WEB_DASHBOARD=true \
@@ -94,62 +138,33 @@ K6_WEB_DASHBOARD_EXPORT=reports/k6-dashboard.html \
 k6 run test/k6/scenarios/open-model.js
 ```
 
-O arquivo gerado ficará em `reports/k6-dashboard.html`.
+Após a execução, o relatório HTML será gerado na pasta `reports/`.
 
-## Variáveis de ambiente
+## Conceitos aplicados
 
-As configurações estão centralizadas em `test/k6/config/env.js`.
-
-| Variável | Finalidade |
+| Conceito | Aplicação no projeto |
 |---|---|
-| `BASE_URL` | Endereço da API |
-| `K6_USER_EMAIL` | E-mail utilizado na autenticação |
-| `K6_USER_PASSWORD` | Senha utilizada na autenticação |
-| `THINK_TIME` | Intervalo entre as requisições |
+| Ramp-up e ramp-down | Aumento e redução gradual da carga por meio de `stages`. |
+| Think Time | Tempo de espera entre as requisições utilizando `sleep`. |
+| Checks | Verificações das respostas e dos resultados das requisições. |
+| Thresholds | Limites definidos para avaliar os critérios de desempenho. |
+| Dados dinâmicos | Geração de dados únicos durante o fluxo de cadastro. |
+| Reutilização de dados | Aproveitamento do token JWT obtido em uma requisição para autenticar outras. |
+| Variáveis de ambiente | Configurações externas para execução dos testes. |
+| Dados externos | Leitura de arquivos JSON utilizando `SharedArray`. |
+| Função de preparação (`setup`) | Preparação de dados antes da execução dos cenários. |
+| Métricas personalizadas | Criação de métricas para acompanhar os resultados dos testes. |
+| Modelo fechado (Closed Model) | Controle da carga por quantidade de usuários virtuais (VUs). |
+| Modelo aberto (Open Model) | Controle da carga por taxa de chegada de requisições. |
+| Modularização | Organização dos testes em arquivos de configuração, dados, helpers, métricas e cenários. |
 
-Valores padrão são definidos no próprio arquivo de configuração.
+## Resultados e evidências
 
-## Conceitos obrigatórios aplicados
+O projeto inclui um dashboard HTML com os resultados de uma execução de teste de performance e um documento com as evidências dos cenários de degradação identificados.
 
-| Conceito | Implementação |
-|---|---|
-| 1. Ramp-up e ramp-down | `stages` em `scenarios/closed-model.js` |
-| 2. Think Time | `sleep()` nos testes e cenários |
-| 3. Checks | Validação de respostas e regras com `check()` |
-| 4. Thresholds | Critérios de aprovação em `options.thresholds` |
-| 5. Dados dinâmicos únicos | Cadastro com identificador único em `tests/registration-flow.js` |
-| 6. Reutilização de dados entre requisições | Captura e reutilização do JWT em `helpers/auth.js` e `setup()` |
-| 7. Variáveis de ambiente | `config/env.js` e `__ENV` |
-| 8. Arquivos externos e SharedArray | JSON em `data/` carregados com `SharedArray` |
-| 9. setup() | Preparação e autenticação antes da execução dos cenários |
-| 10. Métricas personalizadas | `metrics/custom.js` |
-| 11. Modelo fechado | `scenarios/closed-model.js`, com `ramping-vus` |
-| 12. Modelo aberto | `scenarios/open-model.js`, com `constant-arrival-rate` |
-| 13. Modularização | Separação de configurações, dados, helpers, métricas, testes e cenários |
+- [Dashboard HTML](reports/k6-dashboard.html)
+- [Evidências do desafio bônus](docs/evidencias-bonus.md)
 
-## Evidências e resultados
+## Repositório
 
-### Dashboard
-
-Dashboard HTML gerado a partir da execução do modelo aberto:
-
-[`reports/k6-dashboard.html`](reports/k6-dashboard.html)
-
-### Bônus — Degradação de desempenho
-
-Foram identificados dois endpoints com degradação:
-
-- `GET /products`: latência média superior a 400 ms durante o teste de carga.
-- `GET /orders`: ocorrência de erros HTTP 503 provocados pela degradação simulada da API.
-
-Os resultados, métricas, condições de execução e evidências estão documentados em:
-
-[`docs/evidencias-bonus.md`](docs/evidencias-bonus.md)
-
-## API utilizada
-
-A API didática de eCommerce está incluída no projeto, permitindo que os testes sejam executados localmente e reproduzidos em outro ambiente.
-
-Documentação Swagger disponível em:
-
-`http://localhost:3000/api-docs/` (disponível após iniciar a API localmente)
+[GitHub — desafio-k6-ecommerce-performance](https://github.com/adrianabeneduzzi/desafio-k6-ecommerce-performance)
