@@ -142,21 +142,21 @@ Após a execução, o relatório HTML será gerado na pasta `reports/`.
 
 ## Conceitos aplicados
 
-| Conceito | Aplicação no projeto |
-|---|---|
-| Ramp-up e ramp-down | Aumento e redução gradual da carga por meio de `stages`. |
-| Think Time | Tempo de espera entre as requisições utilizando `sleep`. |
-| Checks | Verificações das respostas e dos resultados das requisições. |
-| Thresholds | Limites definidos para avaliar os critérios de desempenho. |
-| Dados dinâmicos | Geração de dados únicos durante o fluxo de cadastro. |
-| Reutilização de dados | Aproveitamento do token JWT obtido em uma requisição para autenticar outras. |
-| Variáveis de ambiente | Configurações externas para execução dos testes. |
-| Dados externos | Leitura de arquivos JSON utilizando `SharedArray`. |
-| Função de preparação (`setup`) | Preparação de dados antes da execução dos cenários. |
-| Métricas personalizadas | Criação de métricas para acompanhar os resultados dos testes. |
-| Modelo fechado (Closed Model) | Controle da carga por quantidade de usuários virtuais (VUs). |
-| Modelo aberto (Open Model) | Controle da carga por taxa de chegada de requisições. |
-| Modularização | Organização dos testes em arquivos de configuração, dados, helpers, métricas e cenários. |
+| Conceito | Onde foi aplicado | Implementação |
+|---|---|---|
+| Ramp-up e ramp-down | `scenarios/closed-model.js` | Aumento e redução gradual da carga por meio de `stages`. |
+| Think Time | `tests/smoke.js`, `tests/registration-flow.js`, `scenarios/closed-model.js` | Tempo de espera entre requisições utilizando `sleep()`. |
+| Checks | Scripts de testes e cenários | Verificação das respostas e dos resultados das requisições utilizando `check()`. |
+| Thresholds | Scripts de testes e cenários | Definição de limites para avaliar os critérios de desempenho. |
+| Geração dinâmica de dados | `tests/registration-flow.js` | Geração de dados únicos para cadastro utilizando `Date.now()`, `__VU` e `__ITER`. |
+| Reaproveitamento de dados | `helpers/auth.js`, `tests/registration-flow.js` | Utilização do token JWT obtido no login para autenticar requisições posteriores. |
+| Variáveis de ambiente | `config/env.js` | Centralização das configurações utilizadas na execução dos testes. |
+| Dados externos (Data Driven Test) | `tests/smoke.js`, `scenarios/closed-model.js`, `data/` | Leitura de arquivos JSON utilizando `SharedArray`. |
+| Função de preparação (`setup`) | `tests/smoke.js`, `scenarios/closed-model.js`, `scenarios/orders-errors.js` | Preparação de dados antes da execução dos cenários. |
+| Métricas personalizadas | `metrics/custom.js` | Criação de métricas utilizando `Counter`, `Rate` e `Trend`. |
+| Modelo fechado (Closed Model) | `scenarios/closed-model.js` | Controle da carga por quantidade de usuários virtuais utilizando `ramping-vus`. |
+| Modelo aberto (Open Model) | `scenarios/open-model.js`, `scenarios/orders-errors.js` | Controle da carga por taxa de chegada de requisições utilizando `constant-arrival-rate`. |
+| Modularização | `test/k6/` | Organização dos testes em arquivos de configuração, dados, helpers, métricas e cenários. |
 
 ## Resultados e evidências
 
